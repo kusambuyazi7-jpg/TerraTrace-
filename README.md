@@ -1,100 +1,153 @@
-# TerraTrace 2.2.0
-Every Data Point Has a Story. Trace Its Origin. Verify Its Integrity. A single-workspace prototype: no accounts.
+TerraTrace
 
-## Requirements
+Every Data Point Has a Story. Trace Its Origin. Verify Its Integrity.
 
-- Node.js 20 or newer.
-- No third-party npm packages are required.
-- The AI feature additionally requires an active API key and access to the configured chat-completions model.
+TerraTrace is an AI-assisted environmental data intelligence platform designed to help researchers assess, reconcile and understand the reliability of environmental datasets.
 
-## Run locally
+Built with a focus on South African freshwater research, TerraTrace addresses a recurring problem in environmental data analysis: information is often distributed across different sources, recorded in different formats and collected using different methods. Combining these datasets without properly understanding their origins and compatibility can lead to misleading conclusions.
 
-```sh
+TerraTrace aims to make that process more transparent, explainable and traceable.
+
+The Problem
+
+Environmental researchers frequently work with datasets from multiple monitoring stations and information systems. These datasets may contain inconsistent station names, different measurement units, missing observations, conflicting metadata and varying collection methods.
+
+Identifying whether two records represent the same monitoring location or whether datasets can scientifically be compared is not always straightforward.
+
+Without proper data provenance and validation, researchers risk making decisions based on incomplete or incompatible information.
+
+The Solution
+
+TerraTrace provides a workspace for importing, inspecting, evaluating and reconciling environmental datasets.
+
+Instead of silently combining records, the system uses evidence-based checks to identify potential relationships, highlight inconsistencies and preserve the information needed to understand how data was processed.
+
+Its AI-assisted assessment capability adds another layer of analysis by evaluating existing station candidates and presenting supporting evidence, concerns and missing information for researcher review.
+
+The researcher remains responsible for the final scientific decision.
+
+Key Features
+
+- Dataset Import: Import and inspect environmental CSV datasets.
+- Data Integrity: Generate SHA-256 file hashes to support file identification and integrity checks.
+- Metadata Inspection: Examine station information, observation counts, dates, parameters and measurement units.
+- Station Discovery: Identify potential station relationships using explainable evidence-based matching.
+- AI-Assisted Assessment: Use a configured AI model to evaluate candidate station relationships and explain supporting evidence and uncertainties.
+- Compatibility Checks: Highlight potential differences and conflicts between datasets.
+- Data Reconciliation: Support researcher-reviewed reconciliation without silently approving matches.
+- Data Provenance: Maintain records of assessment and processing activity.
+- Export: Generate CSV, HTML and JSON outputs for further analysis.
+
+How AI Is Used
+
+TerraTrace integrates an external AI model through an OpenAI-compatible API.
+
+The existing reconciliation engine first identifies potential station candidates using deterministic evidence-based methods. The AI assessment component then receives relevant station metadata and summary statistics to evaluate the candidate relationship.
+
+The AI returns a structured assessment containing:
+
+- Candidate assessment and confidence.
+- Supporting evidence.
+- Potential conflicts and concerns.
+- Missing information.
+- An explanation and suggested researcher action.
+
+AI is used to assist interpretation, not to replace scientific judgement. It does not automatically approve station matches or fabricate missing environmental observations.
+
+AI availability: The AI integration is implemented in the application, but live inference currently depends on an externally configured API key, model availability and provider credits. The configured provider account has exhausted its available credits, so live AI assessments may be unavailable until API access is restored. The deterministic reconciliation functionality remains independently usable.
+
+Technology Stack
+
+- Backend: Node.js
+- Frontend: HTML, CSS and JavaScript
+- Data Processing: JavaScript-based CSV processing and reconciliation
+- Mapping: Leaflet
+- Data Integrity: SHA-256 hashing
+- AI Integration: OpenAI-compatible Chat Completions API
+- Persistence: Local JSON-based project storage
+
+Target Users
+
+TerraTrace is intended for:
+
+- Environmental researchers and scientists.
+- Freshwater and water-quality researchers.
+- Environmental consultants.
+- Research institutions and organisations working with environmental datasets.
+- Professionals who need to inspect and reconcile information from multiple environmental sources.
+
+Real-World Impact
+
+Reliable environmental information is important for freshwater research, water-resource management and evidence-based environmental decisions.
+
+By making dataset relationships, inconsistencies and processing decisions more visible, TerraTrace aims to reduce avoidable data-handling errors and help researchers better understand the information behind their analyses.
+
+Its initial direction is informed by the South African environmental data landscape, including freshwater monitoring and research contexts.
+
+Development During ForgeHacks
+
+TerraTrace was developed and extended during ForgeHacks December 2026.
+
+The hackathon work focused on turning the environmental data reliability concept into a working application, including dataset inspection, evidence-based station discovery, reconciliation workflows, provenance records, exports and an AI-assisted station assessment integration.
+
+The AI integration extends the original deterministic reconciliation workflow by introducing model-based evaluation of identified station candidates.
+
+Current Limitations
+
+TerraTrace is an early-stage working prototype, not a production-ready environmental data infrastructure platform.
+
+Current limitations include:
+
+- CSV-focused dataset importing.
+- No direct live integrations with external environmental data platforms.
+- No automated river-network or hydrological topology analysis.
+- Station discovery relies on deterministic evidence-based methods.
+- AI assessments require an available external API service and sufficient provider credits.
+- AI recommendations require researcher review.
+- Local JSON persistence is not designed for multi-user production deployment.
+
+These limitations define areas for future development.
+
+Running Locally
+
+Requirements: Node.js 20 or later and npm.
+
+Clone the repository:
+
+git clone https://github.com/kusambuyazi7-jpg/TerraTrace-.git
+cd TerraTrace-
+
+Install dependencies:
+
+npm install
+
+Start the application:
+
 npm start
-```
 
-Open http://127.0.0.1:3000. Run the automated checks with `npm test`.
+Open the application in your browser:
 
-## Android / Termux setup
+http://127.0.0.1:3000
 
-1. Install or update Termux, then run:
+AI Configuration
 
-```sh
-pkg update && pkg upgrade
-pkg install nodejs-lts unzip
-node --version
-npm --version
-```
+AI functionality requires a compatible API provider and valid credentials.
 
-2. Extract the TerraTrace ZIP into a folder, then enter that folder in Termux. For example, if the ZIP is in Downloads:
+Create a local ".env" file:
 
-```sh
-termux-setup-storage
-cd ~/storage/downloads
-unzip TerraTrace-AI-integration-v2.2.0.zip -d TerraTrace
-cd TerraTrace
-```
+AI_API_KEY=your_api_key
+AI_MODEL=gpt-4o-mini
+AI_BASE_URL=https://api.openai.com/v1
+PORT=3000
 
-If you extracted it using a file manager, use `cd` with the actual extracted folder path instead.
+Keep API credentials private. Never commit ".env" to the public repository.
 
-3. Configure AI privately. The setup wizard prompts for the API key without echoing it on screen and saves it to a local `.env` file:
+Project Track
 
-```sh
-npm run setup:ai
-```
+ForgeHacks December 2026 — AI for Social Good
 
-Use an active key from your provider. For OpenAI, the default model is `gpt-4o-mini` and the default API base URL is `https://api.openai.com/v1`. Change the model or base URL in the prompts only if your provider requires different values.
+TerraTrace applies AI to an environmental research challenge: improving the transparency, assessment and reliability of environmental data.
 
-4. Test the provider connection before starting the app:
+---
 
-```sh
-npm run check:ai
-```
-
-This checks network connectivity, authentication, model access and whether a chat response is returned. It never prints the API key. Fix any reported configuration/provider/network error before moving on.
-
-5. Run the application and open it in your Android browser:
-
-```sh
-npm test
-npm start
-```
-
-Visit http://127.0.0.1:3000. Open a project, go to **Station reconciliation**, and select **Assess with AI** on a candidate.
-
-To stop the server, press `CTRL+C` in Termux. Keep Termux open while using the app.
-
-### Termux troubleshooting
-
-- `node: command not found`: install Node with `pkg install nodejs-lts`, then reopen Termux.
-- `node --version` is below 20: update Termux packages and Node; TerraTrace requires Node 20+.
-- `EADDRINUSE`: another TerraTrace process is already using port 3000. Stop it, or set a different `PORT` in `.env`.
-- `CONFIG ERROR`: rerun `npm run setup:ai` and check that `.env` exists in the same folder as `server.js`.
-- HTTP 401: the API key is invalid, revoked, or copied incorrectly. Create a new key at the provider and rerun setup.
-- HTTP 403: the account/key may not have permission to use the selected model or API.
-- HTTP 404: check the model identifier and API base URL.
-- HTTP 429: check provider quota, rate limits or billing configuration.
-- Timeout/DNS/TLS errors: check Termux internet access, DNS, device date/time and network restrictions.
-- App loads but AI action fails: first run `npm run check:ai`; if that succeeds, inspect the exact message shown by TerraTrace.
-
-## AI-assisted station reconciliation
-
-TerraTrace includes a model-backed advisory assessment for each station candidate generated by the existing deterministic candidate-discovery engine. The model receives a compact summary of the two stations, observation coverage, parameters, methods, spatial distance and existing evidence. It returns an assessment category, confidence, supporting evidence, concerns, missing information and a suggested researcher next step.
-
-The AI assessment is advisory. It does not approve, reject, pair or rewrite observations. Researchers remain responsible for decisions. Existing deterministic checks remain in place, and a detected conflicting-river condition cannot be overridden by the model. The AI result and model name are recorded in the project event history.
-
-### Configuration and secret handling
-
-`npm run setup:ai` creates `.env` locally. TerraTrace loads `.env` automatically at startup; shell environment variables take precedence. The key is never sent to browser code. `.env` is excluded by `.gitignore` and must never be committed or shared. If a key has been pasted into a chat, source file, screenshot or public repository, revoke it and create a replacement.
-
-The app sends station summaries to the configured AI provider only when a researcher explicitly runs an assessment. Check the provider's data handling and retention terms before using restricted or sensitive datasets.
-
-## Put it online
-
-Do not expose this local application publicly without adding authentication, authorization, rate limiting, secure deployment configuration and appropriate data-handling controls. There is no login, so anyone with the address can view, change and delete projects. Projects are saved in `DATA_DIR` (default `./data`); hosts without persistent storage may erase them on restart or redeploy.
-
-## Workflow and limits
-
-Create a project, upload or load practice files, confirm mappings, decide on station pairs, check compatibility, choose the pairing rule, trace observations, review quality findings, and export CSV, HTML report and JSON manifest.
-
-Practice data is invented. Not yet tried on real DWS exports. No unit conversion or interpolation. Candidate search radius is a 5 km heuristic; river connectivity, dams and datum are not checked. AI does not establish scientific truth, prove station identity, infer missing metadata, perform final observation pairing or replace researcher review. Candidate discovery remains deterministic in this version; AI assesses candidates after they are generated.
+TerraTrace — Tracing environmental data, its origins and reliability.
